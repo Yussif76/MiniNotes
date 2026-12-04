@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MiniNotes.Api/MiniNotes.Api.csproj" />
+  <Project Path="MiniNotes.Application/MiniNotes.Application.csproj" />
+  <Project Path="MiniNotes.Domain/MiniNotes.Domain.csproj" />
+  <Project Path="MiniNotes.Infrastructure/MiniNotes.Infrastructure.csproj" />
+</Solution>
