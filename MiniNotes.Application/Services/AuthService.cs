@@ -1,5 +1,4 @@
-﻿
-using MiniNotes.Application.Dtos.Auth;
+﻿using MiniNotes.Application.Dtos.Auth;
 using MiniNotes.Application.Interfaces.Auth;
 using MiniNotes.Domain.Entities;
 
@@ -18,7 +17,6 @@ namespace MiniNotes.Application.Services
 
         public async Task<AuthResponseDto> LoginAsync(LoginDto dto)
         {
-            //throw new NotImplementedException();
             var userExist = await _repository.GetUserByNameAsync(dto.UserName);
             if (userExist == null)
             {
