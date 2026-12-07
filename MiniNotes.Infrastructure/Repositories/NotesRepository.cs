@@ -37,7 +37,6 @@ namespace MiniNotes.Infrastructure.Repositories
 
         public async Task<Note> UpdateAsync(Note note)
         {
-            _context.Notes.Update(note);
             await _context.SaveChangesAsync();
             return note;
         }
