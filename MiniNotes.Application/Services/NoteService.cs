@@ -85,5 +85,15 @@ namespace MiniNotes.Application.Services
                 throw new ArgumentException("Enter a Valid Content ", nameof(content));
             }
         }
+
+        public async Task<List<NotesResponeDto>> GetByNameAsync(string noteName, string userId)
+        {
+            if (string.IsNullOrWhiteSpace(noteName))
+            {
+                throw new ArgumentException("Enter a valid note name");
+            }
+            var notes = await _notesRepository.GetByNameAsync(noteName.Trim(), userId);
+            return notes.Select(note => MapToResponeDto(note)).ToList();
+        }
     }
 }

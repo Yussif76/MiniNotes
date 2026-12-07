@@ -25,7 +25,7 @@ namespace MiniNotes.Infrastructure.Repositories
         public async Task<List<Note>> GetAllAsync(string userId)
         {
             return await _context.Notes
-                .Where(n=>n.UserId==userId)
+                .Where(n => n.UserId == userId)
                 .ToListAsync();
         }
 
@@ -39,6 +39,15 @@ namespace MiniNotes.Infrastructure.Repositories
         {
             await _context.SaveChangesAsync();
             return note;
+        }
+
+        public async Task<List<Note>> GetByNameAsync(string noteName, string userId)
+        {
+            return await _context.Notes
+                .AsNoTracking()
+                .Where(n => n.Title.Contains(noteName) && n.UserId == userId)
+                .OrderByDescending(n=>n.Id)
+                .ToListAsync();
         }
     }
 }

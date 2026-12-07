@@ -27,7 +27,7 @@ namespace MiniNotes.Infrastructure.Services
 
             if (string.IsNullOrWhiteSpace(secretKey))
             {
-                throw new InvalidOperationException("JWT is not cogigured");
+                throw new InvalidOperationException("JWT is not configured");
             }
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
             var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);

@@ -92,7 +92,22 @@ namespace MiniNotes.Api.Controllers
             return NoContent();
         }
 
+        [HttpGet("name")]
+        public async Task<IActionResult> Search(string noteName)
+        {
+            try
+            {
+                var userId = GetUserId();
+                var response = await _service.GetByNameAsync(noteName, userId);
+                return Ok(response);
+            }
+            catch(ArgumentException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
 
+            
+        }
 
 
 
