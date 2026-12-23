@@ -71,7 +71,17 @@ namespace MiniNotes.Application.Services
                     UserName = dto.UserName
                 };
             }
-            return new AuthResponseDto
+            var roleAssigned = await _repository.AddRoleAsync(user, "User");
+            if (!roleAssigned)
+            {
+                return new RegisterResponseDto
+                {
+                    Success = false,
+                    Message = "Account created but role assignment failed. Contact support.",
+                    UserName = dto.UserName
+                };
+            }
+            return new RegisterResponseDto
             {
                 Success = true,
                 Message = "Register Successfully",

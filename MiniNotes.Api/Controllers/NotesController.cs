@@ -12,7 +12,6 @@ namespace MiniNotes.Api.Controllers
     public class NotesController(INoteService service) : ControllerBase
     {
         private readonly INoteService _service= service;
-
         private string GetUserId()
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
