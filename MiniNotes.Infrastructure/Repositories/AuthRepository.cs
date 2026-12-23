@@ -50,5 +50,23 @@ namespace MiniNotes.Infrastructure.Repositories
             var user = await _userManager.FindByIdAsync(userId);
             return user;
         }
+
+        public async Task<bool> AddRoleAsync(ApplicationUser user, string roleName)
+        {
+            var result = await _userManager.AddToRoleAsync(user, roleName);
+            return result.Succeeded;
+        }
+
+        public async Task<IList<string>> GetRolesAsync(ApplicationUser user)
+        {
+            var result = await _userManager.GetRolesAsync(user);
+            return result;
+        }
+
+        public async Task<bool> DeleteUserAsync(ApplicationUser user)
+        {
+            var result = await _userManager.DeleteAsync(user);
+            return result.Succeeded;
+        }
     }
 }

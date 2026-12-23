@@ -12,5 +12,7 @@ namespace MiniNotes.Application.Interfaces.Notes
         Task DeleteAsync(Note note);
 
         Task<List<Note>> GetByNameAsync(string noteName, string userId);
+
+        Task<List<Note>> GetAllForAdmin();
     }
 }

@@ -1,5 +1,4 @@
 ﻿
-
 namespace MiniNotes.Domain.Entities
 {
     public class Note

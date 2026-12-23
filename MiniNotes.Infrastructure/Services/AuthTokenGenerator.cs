@@ -1,9 +1,9 @@
-﻿
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using MiniNotes.Application.Interfaces.Auth;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace MiniNotes.Infrastructure.Services
@@ -17,7 +17,7 @@ namespace MiniNotes.Infrastructure.Services
             _configuration = configuration;
         }
 
-        public string GenerateToken(string userId, string userName)
+        public string GenerateToken(string userId, string userName, IEnumerable<string> roles)
         {
             var jwtSettings = _configuration.GetSection("JWT");
             var secretKey = jwtSettings["Key"];
@@ -37,7 +37,10 @@ namespace MiniNotes.Infrastructure.Services
                 new Claim(ClaimTypes.NameIdentifier, userId),
                 new Claim(ClaimTypes.Name, userName)
             };
-
+            foreach (var role in roles)
+            {
+                claims.Add(new Claim(ClaimTypes.Role, role));
+            }
             var token = new JwtSecurityToken
                 (
                 issuer: issuer,
@@ -48,5 +51,17 @@ namespace MiniNotes.Infrastructure.Services
                 );
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
+
+        public string GenerateRefreshToken()
+        {
+            return Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
+        }
+
+        public string HashAsync(string token)
+        {
+            return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
+        }
+
+
     }
 }

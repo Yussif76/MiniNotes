@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using MiniNotes.Application.Dtos.Auth;
 using MiniNotes.Application.Interfaces.Auth;
 using System.Security.Claims;
-
 namespace MiniNotes.Api.Controllers
 {
     [Route("api/[controller]")]
@@ -11,7 +10,6 @@ namespace MiniNotes.Api.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthService _service;
-
         public AuthController(IAuthService service)
         {
             _service = service;
@@ -20,7 +18,6 @@ namespace MiniNotes.Api.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register(RegisterDto dto)
         {
-
             try
             {
                 var response = await _service.RegisterAsync(dto);
@@ -70,6 +67,23 @@ namespace MiniNotes.Api.Controllers
                 return NotFound(response);
             }
             return Ok(response);
+        }
+
+        [AllowAnonymous]
+        [HttpPost("refresh")]
+        public async Task<IActionResult> Refresh(RefreshTokenDto dto)
+        {
+            var result = await _service.Refresh(dto.RefreshToken);
+            if (!result.Success) return Unauthorized();
+            return Ok(result);
+        }
+
+        [AllowAnonymous]
+        [HttpPost("logout")]
+        public async Task<IActionResult> Logout(RefreshTokenDto dto)
+        {
+            await _service.LogOut(dto.RefreshToken);
+            return NoContent();
         }
     }
 }

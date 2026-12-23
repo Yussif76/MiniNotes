@@ -9,6 +9,7 @@ namespace MiniNotes.Infrastructure.Repositories
     {
         private readonly AppDbContext _context = context;
 
+
         public async Task<Note> CreateAsync(Note note)
         {
             await _context.AddAsync(note);
@@ -46,7 +47,15 @@ namespace MiniNotes.Infrastructure.Repositories
             return await _context.Notes
                 .AsNoTracking()
                 .Where(n => n.Title.Contains(noteName) && n.UserId == userId)
-                .OrderByDescending(n=>n.Id)
+                .OrderByDescending(n => n.Id)
+                .ToListAsync();
+        }
+
+        async Task<List<Note>> INotesRepository.GetAllForAdmin()
+        {
+            return await _context.Notes
+                .AsNoTracking()
+                .Include(n=>n.User)
                 .ToListAsync();
         }
     }

@@ -11,6 +11,7 @@ namespace MiniNotes.Infrastructure.Data
         {       
         }
         public DbSet<Note> Notes { get; set; }
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
 
 
 
@@ -24,6 +25,12 @@ namespace MiniNotes.Infrastructure.Data
                 entity.Property(n => n.Title).IsRequired().HasMaxLength(200);
                 entity.Property(n => n.Content).IsRequired().HasMaxLength(3000);
             });
+
+            modelBuilder.Entity<RefreshToken>(entity =>
+            {
+                entity.HasIndex(r => r.TokenHash).IsUnique();
+            });
+
         }
     }
 }

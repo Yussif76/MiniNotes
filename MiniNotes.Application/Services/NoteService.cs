@@ -53,10 +53,8 @@ namespace MiniNotes.Application.Services
         {
             //ValidationInput(updateNoteDto.Title, updateNoteDto.Content);
             var note = await _notesRepository.GetByIdAsync(id, userId);
-            if (note == null)
-            {
-                return null;
-            }
+            if (note == null) return null;
+
             note.Title = updateNoteDto.Title ?? note.Title;
             note.Content = updateNoteDto.Content ?? note.Content;
             await _notesRepository.UpdateAsync(note);
@@ -94,6 +92,18 @@ namespace MiniNotes.Application.Services
             }
             var notes = await _notesRepository.GetByNameAsync(noteName.Trim(), userId);
             return notes.Select(note => MapToResponeDto(note)).ToList();
+        }
+
+        public async Task<List<NotesResponseForAdmin>> GetAllForAdmin()
+        {
+            var notes = await _notesRepository.GetAllForAdmin();
+            var response = notes.Select(n => new NotesResponseForAdmin
+            {
+                Title = n.Title,
+                Content = n.Content,            
+                UserName = n.User.UserName
+            }).ToList();
+            return response;
         }
     }
 }

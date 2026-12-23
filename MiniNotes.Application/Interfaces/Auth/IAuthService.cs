@@ -1,14 +1,15 @@
-﻿
-using MiniNotes.Application.Dtos.Auth;
-using MiniNotes.Domain.Entities;
+﻿using MiniNotes.Application.Dtos.Auth;
 
 namespace MiniNotes.Application.Interfaces.Auth
 {
     public interface IAuthService
     {
-        Task<AuthResponseDto> RegisterAsync(RegisterDto dto);
+        Task<RegisterResponseDto> RegisterAsync(RegisterDto dto);
         Task<AuthResponseDto> LoginAsync(LoginDto dto);
 
         Task<AuthResponseDto> GetMeAsync(string userId);
+
+        Task<AuthResponseDto> Refresh(string refreshToken);
+        Task LogOut(string refrehToken);
     }
 }

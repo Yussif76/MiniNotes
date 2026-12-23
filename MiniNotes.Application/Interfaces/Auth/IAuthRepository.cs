@@ -11,5 +11,10 @@ namespace MiniNotes.Application.Interfaces.Auth
         Task<bool> ValidatePasswoedAsync(ApplicationUser user, string password);
 
         Task<ApplicationUser?> GetUserByIdAsync(string userId);
+
+        // roles
+        Task<bool> AddRoleAsync(ApplicationUser user, string roleName);
+        Task<IList<string>> GetRolesAsync(ApplicationUser user);
+        Task<bool> DeleteUserAsync(ApplicationUser user);
     }
 }

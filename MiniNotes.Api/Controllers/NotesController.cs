@@ -104,8 +104,13 @@ namespace MiniNotes.Api.Controllers
             {
                 return BadRequest(new { message = ex.Message });
             }
-
-            
+        }
+        [Authorize(Roles ="Admin")]
+        [HttpGet("admin/all")]
+        public async Task<IActionResult> GetAllForAdmin()
+        {
+            var response = await _service.GetAllForAdmin();
+            return Ok(response);
         }
 
 
